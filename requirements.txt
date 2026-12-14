@@ -3,6 +3,4 @@ pandas
 numpy
 plotly
 scikit-learn
-mysql-connector-python
-matplotlib
-seaborn
+psycopg2-binary
