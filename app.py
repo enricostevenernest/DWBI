@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.express as px
-import mysql.connector
+import psycopg2
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
