@@ -29,6 +29,7 @@ html, body, [class*="css"]  {
 @st.cache_data(ttl=600)
 def load_data():
     conn = psycopg2.connect(
+    st.write("Secrets keys:", list(st.secrets.keys()))
     host=st.secrets["db"]["host"],
     port=st.secrets["db"]["port"],
     user=st.secrets["db"]["user"],
