@@ -28,31 +28,33 @@ html, body, [class*="css"]  {
 
 @st.cache_data(ttl=600)
 def load_data():
-    conn = mysql.connector.connect(
-        host="202.10.34.23",
-        user="root",
-        password="AKJWHd898a7wd12@#jhasf",
-        database="tubes_dwbi"
+    conn = psycopg2.connect(
+        host="aiven-dwbi-enricostevenernest.c.aivencloud.com",
+        port=22236,
+        user="avnadmin",
+        password="PASSWORD_DARI_AIVEN",
+        dbname="defaultdb",
+        sslmode="require"
     )
     query = """
     SELECT 
         f.fact_id,
         f.sk_customer,
-        f.final_qty as Quantity, 
-        f.final_amount as Total_Amount,
-        c.`Customer ID` as Customer_Code,
-        c.Age, 
-        c.Gender,
-        d.Date as Full_Date,
-        d.Month,
-        d.Quarter,
-        p.`Product Category`,
-        s.City
+        f.final_qty AS "Quantity", 
+        f.final_amount AS "Total_Amount",
+        c."Customer ID" AS "Customer_Code",
+        c."Age" AS "Age", 
+        c."Gender" AS "Gender",
+        d."Date" AS "Full_Date",
+        d."Month" AS "Month",
+        d."Quarter" AS "Quarter",
+        p."Product Category" AS "Product Category",
+        s."City" AS "City"
     FROM fact_sales f
-    LEFT JOIN dim_customer c ON f.sk_customer = c.`technical/surrogate key field`
+    LEFT JOIN dim_customer c ON f.sk_customer = c."technical/surrogate key field"
     LEFT JOIN dim_date d ON f.sk_date = d.smart_key
-    LEFT JOIN dim_product p ON f.sk_product = p.`technical/surrogate key field`
-    LEFT JOIN dim_store s ON f.sk_store = s.`technical/surrogate key field`
+    LEFT JOIN dim_product p ON f.sk_product = p."technical/surrogate key field"
+    LEFT JOIN dim_store s ON f.sk_store = s."technical/surrogate key field"
     """
     df = pd.read_sql(query, conn)
     conn.close()
