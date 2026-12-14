@@ -29,13 +29,13 @@ html, body, [class*="css"]  {
 @st.cache_data(ttl=600)
 def load_data():
     conn = psycopg2.connect(
-        host="aiven-dwbi-enricostevenernest.c.aivencloud.com",
-        port=22236,
-        user="avnadmin",
-        password="PASSWORD_DARI_AIVEN",
-        dbname="defaultdb",
-        sslmode="require"
-    )
+    host=st.secrets["db"]["host"],
+    port=st.secrets["db"]["port"],
+    user=st.secrets["db"]["user"],
+    password=st.secrets["db"]["password"],
+    dbname=st.secrets["db"]["dbname"],
+    sslmode="require"
+)
     query = """
     SELECT 
         f.fact_id,
