@@ -87,7 +87,7 @@ def preprocess(df):
 
     return df
     
-st.write("Secrets keys:", list(st.secrets.keys())
+st.write("Secrets keys:", list(st.secrets.keys()))
 
 raw = load_data()
 df = preprocess(raw)
